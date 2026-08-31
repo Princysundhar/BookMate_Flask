@@ -1,0 +1,53 @@
+{% extends 'user/index.html' %}
+{% block body %}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<h3 style="text-align:center">View Profile</h3>
+<form id="form1" name="form1" method="post" action="/view_profile">
+  <table style="width: 350px; height: 350px;" align="center" class="table table-bordered">
+    <tr>
+      <th scope="row">Username</th>
+      <td>{{ profile_data.User_name }}</td>
+    </tr>
+    <tr>
+      <th scope="row">Gender</th>
+      <td>{{ profile_data.Gender }}</td>
+    </tr>
+    <tr>
+      <th scope="row">House_name</th>
+      <td>{{ profile_data.House_name }}</td>
+    </tr>
+    <tr>
+      <th scope="row">Place</th>
+      <td>{{ profile_data.place }}</td>
+    </tr>
+    <tr>
+      <th scope="row">Post</th>
+      <td>{{ profile_data.post }}</td>
+    </tr>
+    <tr>
+      <th scope="row">Pin</th>
+      <td>{{ profile_data.pin }}</td>
+    </tr>
+    <tr>
+      <th scope="row">Email</th>
+      <td>{{ profile_data.Email }}</td>
+    </tr>
+    <tr>
+      <th scope="row">Phone_no</th>
+      <td>{{ profile_data.Phone_no }}</td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>
+
+
+{% endblock %}

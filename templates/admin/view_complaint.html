@@ -1,0 +1,40 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<h3 style="text-align:center">view complaint</h3>
+<form id="form1" name="form1" method="post" action="/view_complaint">
+  <table style="width: 500px; height: 200px;" align="center" class="table table-bordered">
+    <tr style="background-color: #0d6efd;color: white">
+      <th scope="col">#</th>
+      <th scope="col">complaint</th>
+      <th scope="col">date</th>
+      <th scope="col">user_info</th>
+      <th scope="col">Reply</th>
+      <th scope="col">Reply_date</th>
+    </tr>
+      {% for i in complaint_data %}
+    <tr>
+      <td>&nbsp;{{ loop.index }}</td>
+      <td>&nbsp;{{ i.complaint }}</td>
+      <td>&nbsp;{{ i.date }}</td>
+      <td>&nbsp;{{ i.User_name }}<br>{{ i.Email }}<br>{{ i.Phone_no }}</td>
+        {% if i.reply == 'pending' %}
+          <td colspan="2"><a href="/send_reply/{{ i.complaint_id }}">send reply</a></td>
+            {% else %}
+          <td>{{ i.reply }}</td>
+          <td>{{ i.reply_date }}</td>
+        {% endif %}
+    </tr>
+        {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

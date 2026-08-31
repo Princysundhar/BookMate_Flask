@@ -1,0 +1,43 @@
+{% extends 'user/index.html' %}
+{% block body %}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>View Book</title>
+</head>
+
+<body>
+<h3 style="text-align:center">View Book added by other </h3>
+<form id="form1" name="form1" method="post" action="">
+  <table style="width: 200px; height: 200px;" align="center" class="table table-bordered">
+    <tr style="background-color: #0d6efd;color: white;">
+      <th scope="col">#</th>
+      <th scope="col">category</th>
+      <th scope="col">Book_name</th>
+      <th scope="col">Author_name</th>
+      <th scope="col">published_date</th>
+      <th scope="col">original_price</th>
+      <th scope="col">price</th>
+      <th scope="col">user_info</th>
+      <th scope="col">&nbsp;</th>
+    </tr>
+        {% for i in data %}
+    <tr>
+      <td>&nbsp;{{ loop.index }}</td>
+      <td>&nbsp;{{ i.category_name}}</td>
+      <td> {{ i.Book_name }}</td>
+      <td>&nbsp;{{ i.Author_name }}</td>
+      <td>&nbsp;{{ i.Published_date }}</td>
+      <td>&nbsp;{{ i.original_price }}</td>
+      <td> {{ i.price }}</td>
+      <td> {{ i.User_name }}<br>{{ i.Email }}</td>
+      <td><a href="/send_request/{{ i.Book_id }}">send request</a></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

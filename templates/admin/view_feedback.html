@@ -1,0 +1,32 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<h3 style="text-align:center">view feedback</h3>
+<form id="form1" name="form1" method="post" action="/view_feedback">
+  <table style="width: 500px; height: 100px;" align="center" class="table table-bordered">
+    <tr style="background-color: #0d6efd;color: white;">
+      <th scope="col">#</th>
+      <th scope="col">feedback</th>
+      <th scope="col">user_info</th>
+      <th scope="col">date</th>
+    </tr>
+      {% for i in feedback_data %}
+    <tr>
+      <td>&nbsp;{{ loop.index }}</td>
+      <td>&nbsp;{{ i.feedback_name }}</td>
+      <td>&nbsp;{{ i.User_name }}<br>{{ i.Email }}<br>{{ i.Phone_no }}</td>
+      <td>&nbsp;{{ i.date }}</td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

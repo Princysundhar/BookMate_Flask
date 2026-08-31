@@ -1,0 +1,46 @@
+{% extends 'user/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<h3 style="text-align:center">Book Management</h3>
+<form id="form1" name="form1" method="post" action="">
+  <table style="width: 200px; height: 200px;" align="center" class="table table-bordered">
+    <tr style="background-color: #0d6efd;color: white">
+      <th scope="col">#</th>
+      <th scope="col">category</th>
+      <th scope="col">Book_name</th>
+      <th scope="col">Author_name</th>
+      <th scope="col">Published_date</th>
+      <th scope="col">Original_price</th>
+      <th scope="col">price</th>
+      <th scope="col">photo</th>
+      <th scope="col">status</th>
+      <th scope="col">&nbsp;</th>
+        <th scope="col">&nbsp;</th>
+    </tr>
+      {% for i in book_data %}
+    <tr>
+      <td>&nbsp;{{ loop.index }}</td>
+      <td>{{ i.category_name }}</td>
+      <td>&nbsp;{{ i.Book_name }}</td>
+      <td>&nbsp;{{ i.Author_name }}</td>
+      <td>&nbsp;{{ i.Published_date }}</td>
+      <td>&nbsp;{{ i.original_price }}</td>
+      <td>&nbsp;{{ i.price }}</td>
+      <td><img src="{{ i.photo }}" height="100" width="100"></td>
+      <td>&nbsp;{{ i.status }}</td>
+      <td><a href="/book_edit/{{ i.Book_id }}#aa" class="btn btn-group">edit</a></td>
+      <td><a href="/book_delete/{{ i.Book_id }}" class="btn btn-danger">delete</a></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

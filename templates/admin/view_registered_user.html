@@ -1,0 +1,44 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<h3 style="text-align:center">View Registered User</h3>
+<form id="form1" name="form1" method="post" action="">
+  <table style="width: 100px; height: 100px;" align="center" class="table table-bordered">
+    <tr style="background-color: #0d6efd;color: white">
+      <th scope="col">#</th>
+      <th scope="col">Username</th>
+      <th scope="col">Gender</th>
+      <th scope="col">phone_no</th>
+      <th scope="col">Email</th>
+      <th scope="col">House_name</th>
+      <th scope="col">Place</th>
+      <th scope="col">Post</th>
+      <th scope="col">pin</th>
+      <th scope="col">&nbsp;</th>
+    </tr>
+      {% for i in user_data %}
+    <tr>
+      <td>&nbsp;{{ loop.index }}</td>
+      <td>&nbsp;{{ i.User_name}}</td>
+      <td>&nbsp;{{ i.Gender }}</td>
+      <td>&nbsp;{{ i.House_name }}</td>
+      <td>&nbsp;{{ i.place }}</td>
+      <td>&nbsp;{{ i.post }}</td>
+      <td>&nbsp;{{ i.pin }}</td>
+      <td>&nbsp;{{ i.Email }}</td>
+      <td>&nbsp;{{ i.Phone_no }}</td>
+      <td><a href="/user_delete/{{ i.User_id }}#aa " class="btn btn-danger">Delete</a> </td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}
